@@ -1186,3 +1186,14 @@ Detail: `data/_head_oof_20261128/RESULTS.md`. jar 'q' (380).
 - **Remaining** (gated, unchanged): M phone test of CoughVote `1e65392`; capture-time gate; found_in_other folders; segedit retrain needs Tier-B
   edits; tooltip not GUI-clicked; user decisions (linear device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap).
   Optional simplification: a deployable gate without the wavelet input would lose nothing measurable.
+
+## 2026-11-29 resume-paused-work — found_in_other kept/rejected folders re-sorted with the retrained head
+No device; all 3 repos clean/in sync at start (D `df42418`, M `1e65392`, L `942d9c7`), nothing to push. Took the one long-listed non-device item:
+"found_in_other folders still reflect the old head". Detail + revert: `../cough_harvest/_resort_found_in_other_20261129/RESULTS.md` (outside git).
+- Re-sorted `cough_harvest/cough_found_in_other/` vs `_rejected_lowP/` from the 11-12 rescored `cough_found_in_other_verified.csv` at the same
+  P≥0.75. No GPU, no re-score, no build, no codebook touched. Kept **6,534 → 3,427** (3,481 demoted, 374 restored). Each WAV moved with its CWT `.jpg`
+  (0 failures, 1:1 stems). Biggest cuts: counting speech 2,297→764, Urban8K 224→72; breathing cut least (known head weakness).
+- No per-segment truth for found_in_other, so this is consistency with the better-validated head, not a measured precision gain. Undo = `revert.sh`.
+- The GUI Harvest ⇱ window lists folders at open, so a running desktop app needs that window reopened.
+- **Remaining** (gated): M phone test of CoughVote `1e65392`; capture-time gate; segedit retrain needs Tier-B edits; tooltip not GUI-clicked;
+  user decisions (linear device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap). Optional: wavelet-free deployable gate.
