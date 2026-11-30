@@ -1197,3 +1197,17 @@ No device; all 3 repos clean/in sync at start (D `df42418`, M `1e65392`, L `942d
 - The GUI Harvest ⇱ window lists folders at open, so a running desktop app needs that window reopened.
 - **Remaining** (gated): M phone test of CoughVote `1e65392`; capture-time gate; segedit retrain needs Tier-B edits; tooltip not GUI-clicked;
   user decisions (linear device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap). Optional: wavelet-free deployable gate.
+
+## 2026-11-30 resume-paused-work — nothing autonomously actionable; no build, no data touched
+No device (adb empty); `device_ingest/` still 827 files (newest 07-08); `phoneme_segment_edits.json` unchanged (1 clip / 12 windows, 07-10).
+All 3 repos clean and in sync at start (D `928e6df`, M `1e65392`, L `942d9c7`), nothing to push. No Java/Gradle running.
+Re-read every remaining item:
+- M phone test of CoughVote `1e65392` → needs the user + a phone.
+- Capture-time gate → waits on that phone test (AutoReject field validation).
+- Segedit retrain re-measurement → needs more Tier-B edits (still 1 clip).
+- Clip-gate tooltip GUI click → needs a person at the desktop app.
+- User decisions (linear device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap).
+- Optional wavelet-free deployable gate: **deliberately not built.** `cough_clipgate.json` has no runtime consumer (the grid reads only
+  `pClipOOF` from `cough_clipgate.csv` via `ClipGateScores`), so a second model file would have nothing to deploy to. Build it together
+  with the capture-time gate. The leak-reduced feature set for it is in `data/_head_oof_20261128/RESULTS.md` (thr .7 ≈ 82.5/4.5).
+Highest-leverage unblocker remains the user's: phone test of M `1e65392` and more labelled device clips (breath/voice negatives).
