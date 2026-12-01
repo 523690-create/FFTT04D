@@ -1211,3 +1211,13 @@ Re-read every remaining item:
   `pClipOOF` from `cough_clipgate.csv` via `ClipGateScores`), so a second model file would have nothing to deploy to. Build it together
   with the capture-time gate. The leak-reduced feature set for it is in `data/_head_oof_20261128/RESULTS.md` (thr .7 ≈ 82.5/4.5).
 Highest-leverage unblocker remains the user's: phone test of M `1e65392` and more labelled device clips (breath/voice negatives).
+
+## 2026-12-01 resume-paused-work — nothing autonomously actionable; no build, no data touched
+No device (adb empty); `device_ingest/` still 827 files (newest 07-08); `data/codebooks/phoneme_segment_edits.json` unchanged (07-10).
+All 3 repos clean and in sync at start (D `4f83809`, M `1e65392`, L `942d9c7`), nothing to push. No Java/Gradle running.
+Per the no-op-streak lesson, re-read the open lists in HANDOFF, COUGH_ISOLATION.md and memory (cough-isolation-ensemble, phoneme-atlas-player-todo):
+- Raw-stream re-harvest / capture-time gate (COUGH_ISOLATION `[ ]` Stage-B item) is technically desktop-only, but HANDOFF's "Open next" makes it a
+  **user decision** ("decide whether the capture-time gate or the display merge is wanted") after the phone test. Not started autonomously.
+- Everything else unchanged: M phone test of CoughVote `1e65392`; segedit retrain needs Tier-B edits; clip-gate tooltip not GUI-clicked;
+  user decisions (linear device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap).
+Highest-leverage unblocker remains the user's: phone test of M `1e65392`, then the capture-time-gate go/no-go.
