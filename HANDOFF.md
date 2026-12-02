@@ -1221,3 +1221,12 @@ Per the no-op-streak lesson, re-read the open lists in HANDOFF, COUGH_ISOLATION.
 - Everything else unchanged: M phone test of CoughVote `1e65392`; segedit retrain needs Tier-B edits; clip-gate tooltip not GUI-clicked;
   user decisions (linear device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap).
 Highest-leverage unblocker remains the user's: phone test of M `1e65392`, then the capture-time-gate go/no-go.
+
+## 2026-12-02 resume-paused-work — nothing autonomously actionable (3rd no-op in a row); no build, no data touched
+No device (adb empty); `device_ingest/` still 827 files; `data/codebooks/phoneme_segment_edits.json` unchanged (07-10).
+All 3 repos clean and in sync at start (D `3b32902`, M `1e65392`, L `942d9c7`), nothing to push. No Java/Gradle running.
+Per the no-op-streak lesson (streak now 3), re-checked each open item for *what* blocks it: COUGH_ISOLATION has only the
+capture-time-gate `[ ]` (user go/no-go after the phone test) and the superseded `[~]` user-domain override; HANDOFF's remaining
+items are the M phone test of `1e65392`, Tier-B segment edits, the clip-gate tooltip GUI click, and the listed user decisions.
+None is blocked on "nothing". Suggestion for the user: pause this schedule until the phone test happens, or give the go/no-go on the
+capture-time gate so a run has desktop work to do.
