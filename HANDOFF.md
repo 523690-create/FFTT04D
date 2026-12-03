@@ -1230,3 +1230,11 @@ capture-time-gate `[ ]` (user go/no-go after the phone test) and the superseded 
 items are the M phone test of `1e65392`, Tier-B segment edits, the clip-gate tooltip GUI click, and the listed user decisions.
 None is blocked on "nothing". Suggestion for the user: pause this schedule until the phone test happens, or give the go/no-go on the
 capture-time gate so a run has desktop work to do.
+
+## 2026-12-03 resume-paused-work — nothing autonomously actionable (4th no-op in a row); no build, no data touched
+No device (adb empty); `device_ingest/` still 827 files (newest 07-08); `data/codebooks/phoneme_segment_edits.json` unchanged (07-10;
+note it lives at `D:\AndroidProjects\data\codebooks\`, not under FFTT04D). All 3 repos clean and in sync at start (D `f2bf0f9`,
+M `1e65392`, L `942d9c7`), nothing to push. No Java/Gradle running. Re-checked the 12-02 list item by item; nothing changed and every
+item is still blocked on the phone test, Tier-B edits, a person at the GUI, or a user decision. The clip-gate tooltip GUI check was not
+attempted via computer use (needs an interactive access grant). **Recommendation stands: pause this schedule** until the M phone test of
+`1e65392` happens, or give the capture-time-gate go/no-go so a run has desktop work to do.
