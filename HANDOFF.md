@@ -1238,3 +1238,9 @@ M `1e65392`, L `942d9c7`), nothing to push. No Java/Gradle running. Re-checked t
 item is still blocked on the phone test, Tier-B edits, a person at the GUI, or a user decision. The clip-gate tooltip GUI check was not
 attempted via computer use (needs an interactive access grant). **Recommendation stands: pause this schedule** until the M phone test of
 `1e65392` happens, or give the capture-time-gate go/no-go so a run has desktop work to do.
+
+## 2026-12-04 resume-paused-work — nothing autonomously actionable (5th no-op in a row); no build, no data touched
+State identical to 12-03: adb empty, `device_ingest/` 827 files, `phoneme_segment_edits.json` unchanged (07-10), all 3 repos clean and in
+sync at start (D `85a5410`, M `1e65392`, L `942d9c7`), no Java/Gradle running. New check this run: the phone test is NOT blocked on a build —
+`FFTT04M/FFTT04M_20261007_021435.apk` matches M HEAD `1e65392`, ready for `adb install -r`. Every open item is still gated on the phone test,
+Tier-B edits, a person at the GUI, or a user decision. **Recommendation stands: pause this schedule** until the phone test happens.
