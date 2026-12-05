@@ -1244,3 +1244,13 @@ State identical to 12-03: adb empty, `device_ingest/` 827 files, `phoneme_segmen
 sync at start (D `85a5410`, M `1e65392`, L `942d9c7`), no Java/Gradle running. New check this run: the phone test is NOT blocked on a build —
 `FFTT04M/FFTT04M_20261007_021435.apk` matches M HEAD `1e65392`, ready for `adb install -r`. Every open item is still gated on the phone test,
 Tier-B edits, a person at the GUI, or a user decision. **Recommendation stands: pause this schedule** until the phone test happens.
+
+## 2026-12-05 resume-paused-work — nothing autonomously actionable (6th no-op in a row); no build, no data touched
+State identical to 12-04: adb empty, `device_ingest/` 827 files (newest 07-08), `phoneme_segment_edits.json` unchanged (07-10), all 3 repos
+clean and in sync at start (D `67a9f79`, M `1e65392`, L `942d9c7`), no Java/Gradle running, no new `data/` output since 11-28.
+New check this run (no-op-streak lesson): grepped every FFTT04D *.md for unchecked items. Besides COUGH_ISOLATION's capture-time-gate `[ ]`
+(user go/no-go), the only hit was `agents.md` "Known issue — TODO: shorten EQ labels to the numeric part". **Triaged, not changed:** its premise
+(`wrap_content` labels clipping at ~360 dp) is stale — in M/L/D `activity_main.xml` + `activity_viewer.xml` (port + land) the labels are now
+`0dp` weighted-height TextViews with `maxLines="2"` at 10sp/8sp, so clipping is no longer implied by the layout. Whether anything still clips
+is a visual check on a narrow phone; dropping "Hz" is a UI preference. Left for the user with the phone test.
+**Recommendation stands: pause this schedule** until the M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk`) happens.
