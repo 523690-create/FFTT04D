@@ -1254,3 +1254,9 @@ New check this run (no-op-streak lesson): grepped every FFTT04D *.md for uncheck
 `0dp` weighted-height TextViews with `maxLines="2"` at 10sp/8sp, so clipping is no longer implied by the layout. Whether anything still clips
 is a visual check on a narrow phone; dropping "Hz" is a UI preference. Left for the user with the phone test.
 **Recommendation stands: pause this schedule** until the M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk`) happens.
+
+## 2026-12-06 resume-paused-work — nothing autonomously actionable (7th no-op in a row); no build, no data touched
+State identical to 12-05: adb empty, `device_ingest/` 827 files, `phoneme_segment_edits.json` unchanged (07-10), all 3 repos clean and in
+sync at start (D `66977ec`, M `1e65392`, L `942d9c7`), no Java/Gradle running, no new `data/` output. Every open item is still gated on the
+M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk` ready), Tier-B edits, a person at the GUI, or a user decision.
+**Recommendation stands: pause this schedule** until the phone test happens or the capture-time-gate go/no-go is given.
