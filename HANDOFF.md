@@ -1260,3 +1260,13 @@ State identical to 12-05: adb empty, `device_ingest/` 827 files, `phoneme_segmen
 sync at start (D `66977ec`, M `1e65392`, L `942d9c7`), no Java/Gradle running, no new `data/` output. Every open item is still gated on the
 M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk` ready), Tier-B edits, a person at the GUI, or a user decision.
 **Recommendation stands: pause this schedule** until the phone test happens or the capture-time-gate go/no-go is given.
+
+## 2026-12-07 resume-paused-work — 8th run with nothing gated work could unblock; one stale checklist triaged (docs only)
+State identical to 12-06: adb empty, `device_ingest/` 827 files, `phoneme_segment_edits.json` unchanged (07-10), all 3 repos clean and in
+sync at start (D `c1b6153`, M `1e65392`, L `942d9c7`), no Java/Gradle running. No build, no codebook/JSON touched.
+New check (no-op-streak lesson): grepped M/L *.md for unchecked boxes. Found `FFTT04L/THREE_PROJECT_SETUP.md` (2026-06-10) with 6 open `[ ]`.
+All stale: taskbar pin done, desktop DSP superseded by `ParallelCoughAnalyzer`, device/dataset testing long done. One real discrepancy:
+the L icon shipped (L `267564b`) as cyan-outer/magenta-inner, while that list specified magenta-outer/cyan-inner — left as is (user's call),
+noted in the file with where to swap. Annotated in an L docs commit.
+**Recommendation stands: pause this schedule** until the M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk`) happens,
+or give the capture-time-gate go/no-go.
