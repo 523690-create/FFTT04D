@@ -1270,3 +1270,10 @@ the L icon shipped (L `267564b`) as cyan-outer/magenta-inner, while that list sp
 noted in the file with where to swap. Annotated in an L docs commit.
 **Recommendation stands: pause this schedule** until the M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk`) happens,
 or give the capture-time-gate go/no-go.
+
+## 2026-12-08 resume-paused-work — 9th no-op in a row; no build, no data touched
+State identical to 12-07: adb empty, `device_ingest/` 827 files, no file under `device_ingest/` or `data/` newer than 12-01,
+`phoneme_segment_edits.json` unchanged (07-10), all 3 repos clean and in sync at start (D `2c746db`, M `1e65392`, L `6d33c18`), no Java/Gradle
+running. Re-read the 12-01..12-07 triage. Every open item is still waiting on one of these: the M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk`),
+Tier-B edits, a person at the GUI, or a user decision (capture-time gate go/no-go, train-negative redeploy, L icon colours, 14 WAVs, Coswara copy).
+**Recommendation stands: pause this schedule** until the phone test happens or one of those decisions is given.
