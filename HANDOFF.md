@@ -1277,3 +1277,10 @@ State identical to 12-07: adb empty, `device_ingest/` 827 files, no file under `
 running. Re-read the 12-01..12-07 triage. Every open item is still waiting on one of these: the M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk`),
 Tier-B edits, a person at the GUI, or a user decision (capture-time gate go/no-go, train-negative redeploy, L icon colours, 14 WAVs, Coswara copy).
 **Recommendation stands: pause this schedule** until the phone test happens or one of those decisions is given.
+
+## 2026-12-09 resume-paused-work — 10th no-op in a row; no build, no data touched
+State identical to 12-08: adb empty, `device_ingest/` 827 files, nothing under `device_ingest/` or `data/` newer than HANDOFF.md,
+`phoneme_segment_edits.json` unchanged (07-10), all 3 repos clean and in sync at start (D `d7a5316`, M `1e65392`, L `6d33c18`), no Java/Gradle
+running. Re-checked the 06-13 QUEUED list again: `.tar` dedup DONE 11-02, ALLDATA cancel DONE 10-29; auto image-gen and train-negative button
+still await user re-confirmation. Every other open item still waits on the M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk`),
+Tier-B edits, a person at the GUI, or a user decision. **Recommendation stands: pause this schedule** until one of those happens.
