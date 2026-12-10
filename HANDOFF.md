@@ -1284,3 +1284,10 @@ State identical to 12-08: adb empty, `device_ingest/` 827 files, nothing under `
 running. Re-checked the 06-13 QUEUED list again: `.tar` dedup DONE 11-02, ALLDATA cancel DONE 10-29; auto image-gen and train-negative button
 still await user re-confirmation. Every other open item still waits on the M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk`),
 Tier-B edits, a person at the GUI, or a user decision. **Recommendation stands: pause this schedule** until one of those happens.
+
+## 2026-12-10 resume-paused-work — 11th no-op in a row; no build, no data touched
+Same state as 12-09: adb empty, `device_ingest/` 827 files, `phoneme_segment_edits.json` unchanged (07-10), all 3 repos clean and in sync at
+start (D `573ab18`, M `1e65392`, L `6d33c18`), no Java/Gradle running. Checked COUGH_ISOLATION's open boxes again: the `[ ]` Stage-B/raw-stream item
+is the capture-time gate (user go/no-go after the phone test), and both `[~]` items are superseded or done (CoughVote; `pClipOOF` tooltip 11-24).
+Nothing else is open. **Recommendation stands: pause this schedule** until the M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk`)
+happens or a user decision is given.
