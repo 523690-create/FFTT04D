@@ -95,4 +95,4 @@ ASR data prep); only its manifest workflow + the unlabeled-pretraining concept t
 ## §5 — Related app-side TODOs (carried from 2026-06-17 session; see FFTT04M/SESSION_NOTES_2026-06-17.md)
 - Per-file delete-as-acknowledged for USB transfer (desktop `UsbImporter.kt`: pull file-by-file +
   incremental received manifest; phone watches + deletes per entry).
-- Empty 2-byte `.json` metadata sidecars bug (`GalleryTransfer.writeMetaSidecar`/`metaJsonFor`).
+- Empty 2-byte `.json` metadata sidecars bug (`GalleryTransfer.writeMetaSidecar`/`metaJsonFor`). **FIXED 2026-12-11** (M `f10f344`, L `06395ec`; not device-tested).

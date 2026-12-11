@@ -1291,3 +1291,19 @@ start (D `573ab18`, M `1e65392`, L `6d33c18`), no Java/Gradle running. Checked C
 is the capture-time gate (user go/no-go after the phone test), and both `[~]` items are superseded or done (CoughVote; `pClipOOF` tooltip 11-24).
 Nothing else is open. **Recommendation stands: pause this schedule** until the M phone test of `1e65392` (APK `FFTT04M/FFTT04M_20261007_021435.apk`)
 happens or a user decision is given.
+
+## 2026-12-11 resume-paused-work — blank `{}` settings-sidecar bug fixed in M + L (flagged 06-17, never fixed); rest still gated
+Start state as 12-10: adb empty, `device_ingest/` 827 files, `phoneme_segment_edits.json` unchanged (07-10), all 3 repos clean and in sync
+(D `79c9d6e`, M `1e65392`, L `6d33c18`), no Java/Gradle running. Broke the 11-run no-op streak by reading the TODO *prose* sections the
+earlier runs skipped (they grepped only `[ ]` boxes): `SOUND_FRACTIONATION.md` §5 and `PHONEME_CODEBOOK.md` "UI (next build)".
+- **Fixed:** `GalleryTransfer.writeMetaSidecar` and the public-storage migration wrote `{}` when a recording had no per-recording prefs
+  (never opened, prefs wiped by a reinstall, or the clip belongs to the sibling app — M and L share `/sdcard/Documents/FFTT04M`).
+  "Offer to desktop" refreshes every sidecar, so it also replaced a good surviving `<base>.json` with `{}` before the Viewer could restore
+  from it. New `GalleryTransfer.hasMeta()`; both writers skip when there are no prefs. M `f10f344` (blue_sky), L `06395ec` (main), both pushed.
+  M `assembleDebug` green (icon letter 'd', build 159), L `compileDebugKotlin` green. **Not device-tested.**
+- New M APK `FFTT04M/FFTT04M_20261211_021210.apk` = M HEAD `f10f344` (CoughVote `1e65392` + this fix). Use it for the phone test instead of
+  the 10-07 APK.
+- Triaged, no change: §5 "per-file delete-as-acknowledged" — the offer/ack handshake exists (`UsbImporter` `fftt_usb_ack.json`), per-file
+  incremental ack does not; it needs a phone to test, left. PHONEME_CODEBOOK UI (`decode_feedback.json` toggle) is already built in `RecordingsGrid`.
+- **Remaining** (gated, unchanged): M phone test (now of `f10f344`); capture-time gate go/no-go; segedit retrain needs Tier-B edits;
+  clip-gate tooltip GUI click; user decisions (linear device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap, L icon colours).
