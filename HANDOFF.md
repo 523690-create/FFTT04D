@@ -1307,3 +1307,14 @@ earlier runs skipped (they grepped only `[ ]` boxes): `SOUND_FRACTIONATION.md` Â
   incremental ack does not; it needs a phone to test, left. PHONEME_CODEBOOK UI (`decode_feedback.json` toggle) is already built in `RecordingsGrid`.
 - **Remaining** (gated, unchanged): M phone test (now of `f10f344`); capture-time gate go/no-go; segedit retrain needs Tier-B edits;
   clip-gate tooltip GUI click; user decisions (linear device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap, L icon colours).
+
+## 2026-12-12 resume-paused-work â€” no code change; two older flagged items triaged as already resolved
+Start state: all 3 repos clean and in sync (D `b02cde9`, M `f10f344`, L `06395ec`), `adb devices` empty, no Java running.
+Searched the .md files for prose flags ("known defect", "not fixed", "follow-up", "deferred"), not only `[ ]` boxes.
+- `FFTT04M/HANDOFF.md` (and L) "KNOWN DEFECT: encodeFlac() writes invalid FLAC": **stale.** M `a31505e` made capture WAV-only;
+  `encodeFlac` in M has no caller (dead code, left alone). The "FLAC preferred" comment above the save call is also stale.
+- `*_decoded.json` glob hazard: the four files now in `data/codebooks/` (dbg, p3, harvest, ALLDATA) share **no clip ids**, so
+  none overrides another in the grid today.
+- **Remaining** (unchanged): M phone test (APK `FFTT04M/FFTT04M_20261211_021210.apk`); capture-time gate go/no-go; per-file USB
+  delete-as-acknowledged (needs a phone); segedit retrain needs Tier-B edits; clip-gate tooltip GUI click; user decisions (linear
+  device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap, L icon colours).
