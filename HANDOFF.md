@@ -1318,3 +1318,11 @@ Searched the .md files for prose flags ("known defect", "not fixed", "follow-up"
 - **Remaining** (unchanged): M phone test (APK `FFTT04M/FFTT04M_20261211_021210.apk`); capture-time gate go/no-go; per-file USB
   delete-as-acknowledged (needs a phone); segedit retrain needs Tier-B edits; clip-gate tooltip GUI click; user decisions (linear
   device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap, L icon colours).
+
+## 2026-12-13 resume-paused-work — no code change; one more old flagged item triaged as resolved
+Start state: all 3 repos clean and in sync (D `20b1a30`, M `f10f344`, L `06395ec`), `adb devices` empty, no Java running, no emulator AVD configured.
+- `FFTT04M/HANDOFF.md` "Wavelet ORD slider value clipped at the minimum" (06-05/06): **resolved in code.** `ViewUtils.updateValueBarLabel`
+  (shared renderer, `1d65819`) clamps the value bar so it stays at least 46 dp × uiScale tall inside the slider. Checked by reading the code, not on a screen.
+- **Remaining** (unchanged): M phone test (APK `FFTT04M/FFTT04M_20261211_021210.apk`); capture-time gate go/no-go; per-file USB
+  delete-as-acknowledged (needs a phone); segedit retrain needs Tier-B edits; clip-gate tooltip GUI click; user decisions (linear
+  device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap, L icon colours).
