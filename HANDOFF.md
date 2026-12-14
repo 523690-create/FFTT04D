@@ -1326,3 +1326,12 @@ Start state: all 3 repos clean and in sync (D `20b1a30`, M `f10f344`, L `06395ec
 - **Remaining** (unchanged): M phone test (APK `FFTT04M/FFTT04M_20261211_021210.apk`); capture-time gate go/no-go; per-file USB
   delete-as-acknowledged (needs a phone); segedit retrain needs Tier-B edits; clip-gate tooltip GUI click; user decisions (linear
   device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap, L icon colours).
+
+## 2026-12-14 resume-paused-work — nothing autonomously actionable; no build, no data touched
+Start state: all 3 repos clean and in sync (D `77ce618`, M `f10f344`, L `06395ec`), `adb devices` empty, no Java running,
+`device_ingest/` 827 files, `phoneme_segment_edits.json` unchanged (07-10). Re-ran the prose-flag search (not just `[ ]` boxes)
+over the D and M design/handoff docs: no new open defect beyond those already listed.
+- **Remaining** (unchanged): M phone test (APK `FFTT04M/FFTT04M_20261211_021210.apk`); capture-time gate go/no-go; per-file USB
+  delete-as-acknowledged (needs a phone); segedit retrain needs Tier-B edits; clip-gate tooltip GUI click; user decisions (linear
+  device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap, L icon colours).
+- **Recommendation:** pause the schedule until the phone test happens or one of those decisions is given.
