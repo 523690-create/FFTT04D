@@ -1335,3 +1335,7 @@ over the D and M design/handoff docs: no new open defect beyond those already li
   delete-as-acknowledged (needs a phone); segedit retrain needs Tier-B edits; clip-gate tooltip GUI click; user decisions (linear
   device head, the 14 WAVs, damaged Coswara copy, forest redeploy / M 0.65 stopgap, L icon colours).
 - **Recommendation:** pause the schedule until the phone test happens or one of those decisions is given.
+
+## 2026-12-15 resume-paused-work — nothing autonomously actionable; no build, no data touched
+Start state: all 3 repos clean and in sync with origin (D `650db09`, M `f10f344`, L `06395ec`), no Java/Gradle running. Nothing to push.
+Remaining items unchanged from 2026-12-14 (all device- or user-decision-gated). Recommendation stands: pause the schedule.
