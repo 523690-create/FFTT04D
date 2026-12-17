@@ -1344,3 +1344,9 @@ Remaining items unchanged from 2026-12-14 (all device- or user-decision-gated). 
 Start state: all 3 repos clean and in sync after fetch, `adb devices` empty, no Java running, `device_ingest/` 827 files,
 `D:\AndroidProjects\data\codebooks\phoneme_segment_edits.json` unchanged (07-10), nothing newer than this file.
 Remaining items unchanged from 2026-12-14 (all device- or user-decision-gated). Recommendation stands: pause the schedule.
+
+## 2026-12-17 resume-paused-work — nothing autonomously actionable; no build, no data touched
+Start state: all 3 repos clean and in sync with origin (D `272f665`, M `f10f344`, L `06395ec`), `adb devices` empty,
+no Java/Gradle running, `phoneme_segment_edits.json` unchanged (07-10). Zero TODO/FIXME markers in any repo's Kotlin.
+Remaining items unchanged from 2026-12-14 (all device- or user-decision-gated: M `1e65392`/`f10f344` phone test,
+capture-time-gate go/no-go, raw-stream re-harvest, L icon colours, more Tier-B segment edits). Recommendation stands: pause the schedule.
