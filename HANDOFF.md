@@ -1350,3 +1350,12 @@ Start state: all 3 repos clean and in sync with origin (D `272f665`, M `f10f344`
 no Java/Gradle running, `phoneme_segment_edits.json` unchanged (07-10). Zero TODO/FIXME markers in any repo's Kotlin.
 Remaining items unchanged from 2026-12-14 (all device- or user-decision-gated: M `1e65392`/`f10f344` phone test,
 capture-time-gate go/no-go, raw-stream re-harvest, L icon colours, more Tier-B segment edits). Recommendation stands: pause the schedule.
+
+## 2026-12-18 resume-paused-work — no code change; M unit tests run on the phone-test commit (28/28 pass)
+Start state: all 3 repos clean and in sync after fetch (D `b7deec5`, M `f10f344`, L `06395ec`), `adb devices` empty, no Java running,
+`device_ingest/` 827 files, `data/codebooks/phoneme_segment_edits.json` unchanged (07-10).
+- Ran `gradlew :app:testDebugUnitTest` in M at `f10f344` (27 s): 28 tests, 0 failed, 0 skipped (26 cough tests + 2 template tests). They cover
+  the detector, engine, phases, similarity and MFCC code only; **not** CoughVote/AutoReject or the 12-11 sidecar fix, which still need the phone.
+  Side effect: M's local debug icon counter moved to build 160 ('e'); no new APK was made.
+- The 09-30 "`*_decoded.json` glob, NOT fixed" note is not a live problem: only dbg/p3/harvest/ALLDATA remain there (no shared ids, 12-12).
+- **Remaining** (unchanged, all need a phone or a user decision): see the 2026-12-14 list. Recommendation stands: pause the schedule.
