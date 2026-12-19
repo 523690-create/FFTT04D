@@ -1359,3 +1359,15 @@ Start state: all 3 repos clean and in sync after fetch (D `b7deec5`, M `f10f344`
   Side effect: M's local debug icon counter moved to build 160 ('e'); no new APK was made.
 - The 09-30 "`*_decoded.json` glob, NOT fixed" note is not a live problem: only dbg/p3/harvest/ALLDATA remain there (no shared ids, 12-12).
 - **Remaining** (unchanged, all need a phone or a user decision): see the 2026-12-14 list. Recommendation stands: pause the schedule.
+
+## 2026-12-19 resume-paused-work — mobile CoughVote verified off-device (exact parity); no repo code changed
+Start state: all 3 repos clean and in sync after fetch (D `9cdb7ed`, M `f10f344`, L `06395ec`).
+- **A device was attached but is unusable for the phone test:** SM-T280 tablet `31000c9fbc058400`, Android 5.1.1 (API 22; M and L both need 23),
+  running a PhoneBox desk panel, neither FFTT app installed, not in the known fleet. Only read-only queries were run; nothing installed.
+- Compiled the unmodified M CoughVote sources on the desktop JVM with the bundled assets and scored all 1,354 labelled clips: both assets load,
+  max difference from the desktop math 7e-7, 0 verdict flips at t=0.20. So the model load + fusion half of the phone test is covered.
+- **Finding:** the 10-07 "DSP-only" trade-offs (also in the `AutoReject.kt` comment) are for a separately trained fuser that is not shipped.
+  Real shipped DSP-only: 0.20 → 3.8 % coughs lost / 26 % rejected, 0.35 → 17.9 / 70.8 (documented 11.5 / 54.6). Fix options (user choice):
+  correct the comment only, or ship the DSP-only fuser as a second asset. Detail + harness: `data/_vote_parity_20261219/`.
+- **Remaining:** phone test, now only on-device HuBERT embeddings, AutoReject file moves, live capture, and the 12-11 sidecar fix
+  (APK `FFTT04M/FFTT04M_20261211_021210.apk`); other items unchanged from the 2026-12-14 list.
