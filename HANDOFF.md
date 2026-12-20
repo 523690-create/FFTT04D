@@ -1371,3 +1371,14 @@ Start state: all 3 repos clean and in sync after fetch (D `9cdb7ed`, M `f10f344`
   correct the comment only, or ship the DSP-only fuser as a second asset. Detail + harness: `data/_vote_parity_20261219/`.
 - **Remaining:** phone test, now only on-device HuBERT embeddings, AutoReject file moves, live capture, and the 12-11 sidecar fix
   (APK `FFTT04M/FFTT04M_20261211_021210.apk`); other items unchanged from the 2026-12-14 list.
+
+## 2026-12-20 resume-paused-work — M reject-sensitivity dialog now shows the right numbers for phones without HuBERT
+Start state: all 3 repos clean and in sync (D `a20a531`, M `f10f344`, L `06395ec`); only the unusable SM-T280 tablet attached (not touched).
+- Closed the text half of the 12-19 finding, M `889dd6a` (blue_sky, pushed). The Gallery "Reject sensitivity" dialog quoted the with-HuBERT trade-offs
+  on every phone. Without the HuBERT model it now quotes the shipped DSP-only ones (0.35 = ~18 % coughs lost, not ~10 %).
+  `AutoReject.kt` / `CoughVote.kt` comments corrected too. Thresholds, default (0.20) and models unchanged.
+- `assembleDebug` green (icon letter 'h', build 163), unit tests 28/28. The dialog has NOT been seen on a phone. The DSP-only numbers are in-sample.
+- **Phone-test APK is now `FFTT04M/FFTT04M_20261220_021028.apk`** (replaces the 12-11 one).
+- **Still a user choice:** whether to ship the separately trained DSP-only fuser as a second asset (documented 0.35 → 11.5 / 54.6).
+- **Remaining:** phone test (on-device HuBERT embeddings, AutoReject file moves, live capture, 12-11 sidecar fix, this dialog); other items
+  unchanged from the 2026-12-14 list, all needing a phone or a user decision.
