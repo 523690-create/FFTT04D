@@ -1382,3 +1382,11 @@ Start state: all 3 repos clean and in sync (D `a20a531`, M `f10f344`, L `06395ec
 - **Still a user choice:** whether to ship the separately trained DSP-only fuser as a second asset (documented 0.35 → 11.5 / 54.6).
 - **Remaining:** phone test (on-device HuBERT embeddings, AutoReject file moves, live capture, 12-11 sidecar fix, this dialog); other items
   unchanged from the 2026-12-14 list, all needing a phone or a user decision.
+
+## 2026-12-21 resume-paused-work — nothing autonomously actionable; no build, no data touched
+Start state: all 3 repos clean and in sync after fetch (D `f93f515`, M `889dd6a`, L `06395ec`), no Java running, `device_ingest/` 827 files,
+`phoneme_segment_edits.json` unchanged (07-10). Only the unusable SM-T280 tablet attached (one read-only model query).
+- Re-ran the prose-flag search over the M/L/D docs: every hit is already triaged (12-05, 12-11 to 12-13) or listed below.
+- Per-file USB delete-as-acknowledged is the only remaining pure-code item. Not built on purpose: it deletes recordings from the phone, so it needs a phone to test.
+- **Remaining** (unchanged): phone test (APK `FFTT04M/FFTT04M_20261220_021028.apk`), then the user decisions in the 2026-12-14 and 2026-12-20 entries.
+  Recommendation stands: pause the schedule.
