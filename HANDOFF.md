@@ -1390,3 +1390,9 @@ Start state: all 3 repos clean and in sync after fetch (D `f93f515`, M `889dd6a`
 - Per-file USB delete-as-acknowledged is the only remaining pure-code item. Not built on purpose: it deletes recordings from the phone, so it needs a phone to test.
 - **Remaining** (unchanged): phone test (APK `FFTT04M/FFTT04M_20261220_021028.apk`), then the user decisions in the 2026-12-14 and 2026-12-20 entries.
   Recommendation stands: pause the schedule.
+
+## 2026-12-22 resume-paused-work — nothing autonomously actionable; no build, no data touched
+Start state: all 3 repos clean and in sync after fetch (D `b19c965`, M `889dd6a`, L `06395ec`), no Java running, `device_ingest/` 827 files.
+Only the unusable SM-T280 tablet attached. Re-ran the prose-flag search over the D/M/L docs, including the old M roadmap: no new open item.
+- **Remaining** (unchanged): phone test (APK `FFTT04M/FFTT04M_20261220_021028.apk`), then the user decisions in the 2026-12-14 and 2026-12-20 entries.
+  Recommendation stands: pause the schedule.
