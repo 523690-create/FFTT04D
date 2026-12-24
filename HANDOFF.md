@@ -1396,3 +1396,11 @@ Start state: all 3 repos clean and in sync after fetch (D `b19c965`, M `889dd6a`
 Only the unusable SM-T280 tablet attached. Re-ran the prose-flag search over the D/M/L docs, including the old M roadmap: no new open item.
 - **Remaining** (unchanged): phone test (APK `FFTT04M/FFTT04M_20261220_021028.apk`), then the user decisions in the 2026-12-14 and 2026-12-20 entries.
   Recommendation stands: pause the schedule.
+
+## 2026-12-24 resume-paused-work — nothing autonomously actionable; no build, no data touched
+Start state: all 3 repos clean and in sync after fetch (D `6c39656`, M `889dd6a`, L `06395ec`), no stashes, no Java running,
+`device_ingest/` 827 files (none new), `phoneme_segment_edits.json` unchanged (07-10). Only the unusable SM-T280 tablet attached.
+Re-ran the checkbox and prose-flag search over the docs: every hit is already triaged or gated.
+- Gotcha: don't `find` over the whole workspace root (over 2 min, never finished); check `data/`, `device_ingest/` and the repos separately.
+- **Remaining** (unchanged): phone test (APK `FFTT04M/FFTT04M_20261220_021028.apk`), then the user decisions in the 2026-12-14 and 2026-12-20 entries.
+  Recommendation stands: pause the schedule.
