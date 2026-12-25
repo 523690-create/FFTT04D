@@ -1404,3 +1404,22 @@ Re-ran the checkbox and prose-flag search over the docs: every hit is already tr
 - Gotcha: don't `find` over the whole workspace root (over 2 min, never finished); check `data/`, `device_ingest/` and the repos separately.
 - **Remaining** (unchanged): phone test (APK `FFTT04M/FFTT04M_20261220_021028.apk`), then the user decisions in the 2026-12-14 and 2026-12-20 entries.
   Recommendation stands: pause the schedule.
+
+## 2026-12-25 resume-paused-work — M fix: Listen-screen captures were still writing machine labels as if the user typed them
+Start state: all 3 repos clean and in sync (D `0884a86`, M `889dd6a`, L `06395ec`); only the unusable SM-T280 tablet attached (one read-only model query).
+- **Bug (M `e96ada7`, blue_sky, pushed).** The 06-20 change to `.phon` decodes left one caller behind: `MainActivity.onAutoCough` (capture while the
+  Listen screen is open) still wrote an "auto-match (top 3)" `.txt`. `AutoReject` treats any `.txt` as a user label, so the gallery sweep skipped those
+  clips, and the text reached `manual_comments.json` (3 July clips after the June clean-up; the source of the label pollution found 10-05).
+- **Fix:** the capture path writes no `.txt`; `AutoReject.hasUserComment` ignores a file only if every line is machine output (empty, unreadable or mixed files
+  still protect the clip). 6 new unit tests, 34/34 pass, `assembleDebug` green (letter 'j', build 165; needed the `rm -rf app/build/kotlin` workaround).
+  **NOT device-tested.** Phone-test APK is now `FFTT04M/FFTT04M_20261225_021143.apk`.
+- **Behaviour change to expect:** a gallery sweep can now move old auto-match-only clips to `rejected/` (recoverable). `ClipMatcher` + the 2 MB
+  `cough_ref.json` have no caller left; kept, removing them is a user choice. Clips captured on the Listen screen are still not auto-rejected at capture
+  time (only by the sweep), unlike background captures; left alone.
+- **M/D shared-DSP check** (comment-stripped diff of all 15 shared files): WholeClipFeatures, FFTUtils, CoughDsp, CoughForest and 7 others are identical. The only
+  value difference is `ridgeHiHz`: M 1000, D 2000 (D `fd9a9c9`, 07-10). Harmless today: `cough_ref.json` predates it. **Don't re-export `cough_ref.json` from D
+  for M without matching that value.**
+- **Seen, not acted on:** M's bundled `codebook_hubert.json` is from 06-23 and D's live `p3_phonemes.json` from 09-29 (added breathing data, 24 vs 5 "C" units).
+  Whether the newer one decodes the user's device clips better on the phone's settings is unmeasured; it can be measured on the desktop without a phone.
+- **Remaining:** phone test (now also: capture on Listen, confirm no `.txt` appears, then run the sweep); the codebook comparison above; other items unchanged
+  from the 2026-12-14 and 2026-12-20 lists.
