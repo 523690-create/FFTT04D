@@ -1423,3 +1423,15 @@ Start state: all 3 repos clean and in sync (D `0884a86`, M `889dd6a`, L `06395ec
   Whether the newer one decodes the user's device clips better on the phone's settings is unmeasured; it can be measured on the desktop without a phone.
 - **Remaining:** phone test (now also: capture on Listen, confirm no `.txt` appears, then run the sweep); the codebook comparison above; other items unchanged
   from the 2026-12-14 and 2026-12-20 lists.
+
+## 2026-12-26 resume-paused-work — phone codebook (06-23) vs desktop codebook (09-29) measured; do not swap it in as is
+Start state: all 3 repos clean and in sync (D `1172131`, M `e96ada7`, L `06395ec`); only the unusable SM-T280 tablet attached. No code, model or codebook changed.
+- Closed the 12-25 open item. 1,164 of the 1,354 labelled device clips trained the 09-29 codebook, so its recipe was also rebuilt 3 times with recording days held out.
+- **Clips recorded after 06-23** (fair to both): AUC June 0.820, Sept held-out 0.885; score>0 recall / FP 89.2 / 46.1 vs 83.0 / 18.1.
+  Over all device clips they tie (0.867 vs 0.860); Coswara ties too (0.876 both).
+- **But the AutoReject letter rule** (>= 80 % noise/voice windows) would lose more coughs: 3.1 → 7.6 % (non-coughs rejected 14.2 → 38.5 %).
+  CoughVote already does most of that rejecting; the two rules combined were not measured.
+- **User choice:** keep June (current), or ship Sept together with dropping/tightening the letter rule. A straight swap is not recommended.
+- Gotcha: running `PhonemeCodebookCli` with plain java (so folds can run side by side) fell back to CPU; the words match CUDA 99.76 %, 0 verdict flips on 348 clips.
+- Everything: `data/_codebook_compare_20261226/RESULTS.md`.
+- **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261225_021143.apk`); this codebook choice; other items unchanged from the 2026-12-14 and 2026-12-20 lists.
