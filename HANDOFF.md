@@ -1435,3 +1435,15 @@ Start state: all 3 repos clean and in sync (D `1172131`, M `e96ada7`, L `06395ec
 - Gotcha: running `PhonemeCodebookCli` with plain java (so folds can run side by side) fell back to CPU; the words match CUDA 99.76 %, 0 verdict flips on 348 clips.
 - Everything: `data/_codebook_compare_20261226/RESULTS.md`.
 - **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261225_021143.apk`); this codebook choice; other items unchanged from the 2026-12-14 and 2026-12-20 lists.
+
+## 2026-12-27 resume-paused-work — AutoReject's letter rule measured together with CoughVote: it adds little and costs coughs
+Start state: all 3 repos clean and in sync (D `970f1da`, M `e96ada7`, L `06395ec`); only the unusable SM-T280 tablet attached.
+- `:desktop:deviceCoughGate` gained `-Dvote.oofcsv=<path>` (per-clip out-of-fold votes) and a sweep of the shipped fuser without HuBERT. Run with
+  `vote.nosave`; `data/codebooks/*.json` md5-identical before and after. No M/L change, no jar built.
+- **Coughs lost / non-coughs rejected at 0.20, all device clips:** vote alone 6.6 / 87.5; plus June letters (phone today) 8.4 / 88.5; plus Sept letters
+  13.0 / 91.1. Day-resampled extra loss: June [0.0, 3.9] points, Sept [2.8, 9.9].
+- **User choice (recommended):** apply the letter rule only when there is no HuBERT embedding. That also makes the Sept codebook safe to ship for display.
+- **Small M text fix to bundle with it:** without the HuBERT model the presets lose 1.8 / 5.9 / 11.0 / 22.4 % of coughs out-of-fold, not the in-sample
+  1.0 / 3.8 / 8.4 / 17.9 % quoted in the dialog and `AutoReject` comment.
+- Everything: `data/_combined_reject_20261227/RESULTS.md`.
+- **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261225_021143.apk`); the choice above; other items unchanged from the 2026-12-14 and 2026-12-20 lists.

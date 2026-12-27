@@ -280,6 +280,25 @@ object DeviceCoughGateCli {
         }
         sweep("VOTE LR", pLR)
         sweep("VOTE LR DSP-only", pLRnoHead)
+        // What a phone WITHOUT the HuBERT model runs: the FULL fuser fed headP = headMean (not the separately
+        // trained "DSP-only" fuser above, which is not shipped).
+        val pShippedNoHead = DoubleArray(rows.size)
+        for (k in 0 until 5) {
+            val tr = rows.indices.filter { fold(ids[it]) != k }; val te = rows.indices.filter { fold(ids[it]) == k }
+            if (tr.isEmpty() || te.isEmpty()) continue
+            val m = WholeClipClassifier.train(tr.map { vec(rows[it], it, true) to if (y[it]) "cough" else "not_cough" }, classes)
+            for (i in te) { val (lab, p) = m.predict(vec(rows[i], i, false)); pShippedNoHead[i] = if (lab == "cough") p else 1 - p }
+        }
+        sweep("shipped fuser, no HuBERT model", pShippedNoHead)
+        // -Dvote.oofcsv=<path>: per-clip out-of-fold votes, to combine with other per-clip signals offline.
+        System.getProperty("vote.oofcsv")?.takeIf { it.isNotBlank() }?.let { path ->
+            File(path).printWriter().use { w ->
+                w.println("id,cough,headOOF,voteOOF,voteNoHubertOOF")
+                for (i in rows.indices.sortedBy { ids[it] })
+                    w.println("${ids[i]},${if (y[i]) 1 else 0},${devHeadOOF[i]},${pLR[i]},${pShippedNoHead[i]}")
+            }
+            println("wrote per-clip OOF votes → $path")
+        }
         // -Dvote.nosave=true: measure only. The two models below are what the M app bundles — do not replace
         // them from an unattended run.
         if (System.getProperty("vote.nosave")?.toBoolean() == true) { println("\n(vote.nosave — models NOT written)"); return }

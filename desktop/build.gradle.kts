@@ -509,6 +509,7 @@ tasks.register<JavaExec>("deviceCoughGate") {
     systemProperty("vote.mlp", System.getProperty("vote.mlp") ?: "")
     systemProperty("vote.nosave", System.getProperty("vote.nosave") ?: "")   // -Dvote.nosave=true -> evaluate only, write no model
     systemProperty("vote.groupday", System.getProperty("vote.groupday") ?: "") // -Dvote.groupday=true -> CV folds by recording day
+    systemProperty("vote.oofcsv", System.getProperty("vote.oofcsv") ?: "")   // -Dvote.oofcsv=<path> -> write per-clip out-of-fold votes
     maxHeapSize = "4g"
 }
 
