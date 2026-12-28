@@ -1447,3 +1447,12 @@ Start state: all 3 repos clean and in sync (D `970f1da`, M `e96ada7`, L `06395ec
   1.0 / 3.8 / 8.4 / 17.9 % quoted in the dialog and `AutoReject` comment.
 - Everything: `data/_combined_reject_20261227/RESULTS.md`.
 - **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261225_021143.apk`); the choice above; other items unchanged from the 2026-12-14 and 2026-12-20 lists.
+
+## 2026-12-28 resume-paused-work — M reject-sensitivity dialog now quotes out-of-fold losses for phones without the HuBERT model
+Start state: all 3 repos clean and in sync (D `d142a1a`, M `e96ada7`, L `06395ec`); only the unusable SM-T280 tablet attached.
+- Closed the "small M text fix" from 12-27: M `8f7c7b5` (blue_sky, pushed). DSP-only presets now read ~2/7, ~6/28, ~11/48, ~22/72 (% coughs lost /
+  % non-coughs rejected) instead of the in-sample ~1/4, ~4/26, ~8/46, ~18/71. The `AutoReject` comment also says the figures are the vote alone,
+  without the letter rule. Text only: no model, threshold or rejection behaviour changed. 34/34 unit tests, `assembleDebug` green (letter 'k', 166).
+  Dialog not seen on a phone.
+- **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261228_020922.apk`); user choice on the letter rule / Sept codebook (12-27 entry); other items unchanged
+  from the 2026-12-14 and 2026-12-20 lists. No other item is open without a phone or a user decision.
