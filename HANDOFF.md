@@ -1456,3 +1456,13 @@ Start state: all 3 repos clean and in sync (D `d142a1a`, M `e96ada7`, L `06395ec
   Dialog not seen on a phone.
 - **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261228_020922.apk`); user choice on the letter rule / Sept codebook (12-27 entry); other items unchanged
   from the 2026-12-14 and 2026-12-20 lists. No other item is open without a phone or a user decision.
+
+## 2026-12-29 resume-paused-work — M/L fix: a phone-to-phone transfer cut off mid-clip left a truncated recording that was never re-sent
+Start state: all 3 repos clean and in sync (D `07bd46f`, M `8f7c7b5`, L `06395ec`); only the unusable SM-T280 tablet attached.
+- Found by reading `GalleryTransfer.importBundle`: it wrote straight to the final file name, so after a drop the half `.wav` counted as "already present" on retry.
+  A half-received `.txt` could also replace an existing label. Now written to `<name>.part`, renamed when complete (M `c8ebad8`, L `07ca175`, both pushed).
+- Also: settings of clips that arrived before the drop are applied; entry names containing a path are ignored.
+- 3 new unit tests (`GalleryTransferWriteTest`); M 37/37, L 5/5; both `assembleDebug` green (M letter 'l' 167, L 'O' 40). Not tested on a phone.
+- **Not covered:** recordings already truncated by an earlier dropped transfer are not detected or repaired; delete them on the receiver and transfer again.
+- **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261229_021011.apk`; add: break a transfer half-way, retry, check the clip is complete); user choice on
+  the letter rule / Sept codebook (12-27 entry); other items unchanged from the 2026-12-14 and 2026-12-20 lists.
