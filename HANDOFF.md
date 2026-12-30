@@ -1466,3 +1466,17 @@ Start state: all 3 repos clean and in sync (D `07bd46f`, M `8f7c7b5`, L `06395ec
 - **Not covered:** recordings already truncated by an earlier dropped transfer are not detected or repaired; delete them on the receiver and transfer again.
 - **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261229_021011.apk`; add: break a transfer half-way, retry, check the clip is complete); user choice on
   the letter rule / Sept codebook (12-27 entry); other items unchanged from the 2026-12-14 and 2026-12-20 lists.
+
+## 2026-12-30 resume-paused-work — M/L fix: a partial USB transfer could delete recordings the desktop never received
+Start state: all 3 repos clean and in sync (D `3deb57d`, M `c8ebad8`, L `07ca175`); only the unusable SM-T280 tablet attached.
+- **USB delete (M `c32dcd6`, L `90722da`, both pushed).** The phone ignored the ack's `received_count`: with a delete armed, an ack for 90 of 100 clips deleted
+  all 100. It can happen when the desktop pulls a different folder than the one offered (it takes the first with any `.wav`). Now anything short of the full
+  offer deletes nothing and shows "Transfer incomplete". A half-pushed ack no longer reads as "all received"; a stale public ack is cleared before each offer.
+- **Label loss (M `c32dcd6`).** `ClipBackfill`'s auto-match cleanup (runs once per install, so again after a reinstall) deleted any `.txt` starting with "auto-match",
+  including a note typed below the dump (the comment dialog puts the cursor there). It now removes pure dumps only.
+- Checked `data/manual_comments.json`: 3,262 of 4,693 entries hold a dump, none has a user note after it, so desktop `CoughTruth.userText` (reads only the text
+  before a dump) loses nothing today. Notes the cleanup already deleted on a phone would not show there and can't be recovered.
+- 4 new unit tests (`UsbAckTest`); M 41/41, L 9/9; both `assembleDebug` green (M letter 'm' 168, L 'P' 41). The dialogs were not run on a phone.
+- **Seen, not changed:** `MixedClipBreaker.writeComponents` skips a component whose write fails, and the original is still archived to `rejected/` (recoverable).
+- **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261230_021137.apk`; add: USB offer, full and interrupted); user choice on the letter rule / Sept codebook
+  (12-27 entry); per-file delete-as-acknowledged; other items unchanged from the 2026-12-14 and 2026-12-20 lists.
