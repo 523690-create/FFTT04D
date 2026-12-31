@@ -1480,3 +1480,13 @@ Start state: all 3 repos clean and in sync (D `3deb57d`, M `c8ebad8`, L `07ca175
 - **Seen, not changed:** `MixedClipBreaker.writeComponents` skips a component whose write fails, and the original is still archived to `rejected/` (recoverable).
 - **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261230_021137.apk`; add: USB offer, full and interrupted); user choice on the letter rule / Sept codebook
   (12-27 entry); per-file delete-as-acknowledged; other items unchanged from the 2026-12-14 and 2026-12-20 lists.
+
+## 2026-12-31 resume-paused-work — M fix: splitting a mixed clip could lose a part or overwrite an earlier one
+Start state: all 3 repos clean and in sync (D `da0071e`, M `c32dcd6`, L `90722da`); only the unusable SM-T280 tablet attached.
+- Closed the 12-30 "seen, not changed" note (M `99050eb`, blue_sky, pushed). `MixedClipBreaker.writeComponents` skipped a part that failed to write and the original was still
+  moved to `rejected/`. Now it is all or nothing: on a failure that attempt's parts are removed, the original stays, and the screen says so.
+- Second problem, same function: restoring an original and splitting it again overwrote the earlier parts, including a label the user had corrected. Parts with
+  identical audio are now reused with their label; different ones get the next free number (`_c2`, ...).
+- 4 new unit tests (`MixedClipWriteTest`); M 45/45; `assembleDebug` green (letter 'n', 169). L has no mixed-clip splitter. Not run on a phone.
+- **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261231_021013.apk`; add: split one mixed clip, restore the original, split again); user choice on the letter rule / Sept codebook
+  (12-27 entry); per-file delete-as-acknowledged; other items unchanged from the 2026-12-14 and 2026-12-20 lists.
