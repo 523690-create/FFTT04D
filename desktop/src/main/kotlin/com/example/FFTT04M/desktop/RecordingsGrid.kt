@@ -31,33 +31,29 @@ import kotlin.math.sqrt
  * can be used as human labels for later re-learning. Map of recording-id → comment text.
  */
 object ManualComments {
-    private val file = Workspace.file("manual_comments.json")
-    private val gson = Gson()
-    private val map: MutableMap<String, String> = load()
+    private val store = LabelStore<String>(Workspace.file("manual_comments.json"),
+        object : TypeToken<MutableMap<String, String>>() {}.type)
 
-    private fun load(): MutableMap<String, String> = try {
-        if (file.isFile) gson.fromJson(file.readText(), object : TypeToken<MutableMap<String, String>>() {}.type)
-            ?: mutableMapOf() else mutableMapOf()
-    } catch (e: Exception) { mutableMapOf() }
+    val size: Int get() = store.size
+    fun get(id: String): String? = store[id]?.takeIf { it.isNotBlank() }
 
-    @Synchronized fun get(id: String): String? = map[id]?.takeIf { it.isNotBlank() }
-
-    @Synchronized fun setAll(ids: Collection<String>, text: String) {
-        for (id in ids) if (text.isBlank()) map.remove(id) else map[id] = text
-        save()
+    fun setAll(ids: Collection<String>, text: String) {
+        store.update { map -> for (id in ids) if (text.isBlank()) map.remove(id) else map[id] = text; true }
     }
 
     /** Import comments only where none exists yet (e.g. mobile `.txt`-sidecar comments on load) so
      *  they sit on equal footing with desktop-entered ones, without overwriting a desktop edit. */
-    @Synchronized fun importAll(pairs: List<Pair<String, String>>) {
-        var changed = false
-        for ((id, text) in pairs) if (text.isNotBlank() && map[id].isNullOrBlank()) { map[id] = text; changed = true }
-        if (changed) save()
+    fun importAll(pairs: List<Pair<String, String>>) {
+        store.update { map ->
+            var changed = false
+            for ((id, text) in pairs) if (text.isNotBlank() && map[id].isNullOrBlank()) { map[id] = text; changed = true }
+            changed
+        }
     }
 
-    private fun save() = try {
-        file.parentFile?.mkdirs(); file.writeText(gson.toJson(map))
-    } catch (e: Exception) { System.err.println("manual_comments save failed: ${e.message}") }
+    /** Add or replace each clip's comment (ingest). False = not saved. */
+    fun putAll(comments: Map<String, String>): Boolean =
+        store.update { map -> map.putAll(comments); comments.isNotEmpty() }
 }
 
 /** Phoneme-codebook decode results (the `_decoded.json` files under data/codebooks) — id → letter + word. */
@@ -144,35 +140,30 @@ object PhonemeLegend {
 
 /** Human verdict on an auto-decode: id → true (correct) / false (error). data/codebooks/decode_feedback.json */
 object DecodeFeedback {
-    private val file = File(Workspace.dir("codebooks"), "decode_feedback.json")
-    private val gson = Gson()
-    private val map: MutableMap<String, Boolean> = try {
-        if (file.isFile) gson.fromJson(file.readText(), object : TypeToken<MutableMap<String, Boolean>>() {}.type)
-            ?: mutableMapOf() else mutableMapOf()
-    } catch (e: Exception) { mutableMapOf() }
+    private val store = LabelStore<Boolean>(File(Workspace.dir("codebooks"), "decode_feedback.json"),
+        object : TypeToken<MutableMap<String, Boolean>>() {}.type)
 
     // The class the user actually SAW when confirming (decode_feedback_labels.json). Without it a confirmation
     // resolves to whatever the newest *_decoded.json says at rebuild time, so refreshing a decode silently
     // relabels the user's confirmed clips (2 of 3 confirmed p3 clips would have flipped voice → croup).
-    private val labelFile = File(Workspace.dir("codebooks"), "decode_feedback_labels.json")
-    private val labels: MutableMap<String, String> = try {
-        if (labelFile.isFile) gson.fromJson(labelFile.readText(), object : TypeToken<MutableMap<String, String>>() {}.type)
-            ?: mutableMapOf() else mutableMapOf()
-    } catch (e: Exception) { mutableMapOf() }
+    private val labels = LabelStore<String>(File(Workspace.dir("codebooks"), "decode_feedback_labels.json"),
+        object : TypeToken<MutableMap<String, String>>() {}.type)
 
-    @Synchronized fun get(id: String): Boolean? = map[id]
+    fun get(id: String): Boolean? = store[id]
     @Synchronized fun setAll(ids: Collection<String>, correct: Boolean) {
-        for (id in ids) {
-            map[id] = correct
-            val cls = if (correct) DecodeStore.get(id)?.classLabel else null
-            if (cls != null) labels[id] = cls else labels.remove(id)
+        store.update { map -> for (id in ids) map[id] = correct; true }
+        labels.update { map ->
+            for (id in ids) {
+                val cls = if (correct) DecodeStore.get(id)?.classLabel else null
+                if (cls != null) map[id] = cls else map.remove(id)
+            }
+            true
         }
-        save()
     }
-    @Synchronized fun clear(id: String) { labels.remove(id); if (map.remove(id) != null) save() }
-    private fun save() = try {
-        file.writeText(gson.toJson(map)); labelFile.writeText(gson.toJson(labels))
-    } catch (e: Exception) { System.err.println("decode_feedback save: ${e.message}") }
+    @Synchronized fun clear(id: String) {
+        store.update { it.remove(id) != null }
+        labels.update { it.remove(id) != null }
+    }
 }
 
 /**
@@ -183,26 +174,24 @@ object DecodeFeedback {
  * consume these as supervised per-window labels. Window indices follow the 180 ms / 90 ms decode grid.
  */
 object PhonemeSegmentEdits {
-    private val file = File(Workspace.dir("codebooks"), "phoneme_segment_edits.json")
-    private val gson = Gson()
     // JSON object keys are strings, so store window indices as strings and parse on read.
-    private val map: MutableMap<String, MutableMap<String, String>> = try {
-        if (file.isFile) gson.fromJson(file.readText(),
-            object : TypeToken<MutableMap<String, MutableMap<String, String>>>() {}.type) ?: mutableMapOf()
-        else mutableMapOf()
-    } catch (e: Exception) { mutableMapOf() }
+    private val store = LabelStore<MutableMap<String, String>>(File(Workspace.dir("codebooks"), "phoneme_segment_edits.json"),
+        object : TypeToken<MutableMap<String, MutableMap<String, String>>>() {}.type)
 
     @Synchronized fun get(id: String): Map<Int, String>? =
-        map[id]?.mapNotNull { (k, v) -> k.toIntOrNull()?.let { it to v } }?.toMap()?.takeIf { it.isNotEmpty() }
+        store[id]?.mapNotNull { (k, v) -> k.toIntOrNull()?.let { it to v } }?.toMap()?.takeIf { it.isNotEmpty() }
     @Synchronized fun setRange(id: String, from: Int, to: Int, code: String) {
-        val m = map.getOrPut(id) { linkedMapOf() }; for (i in from..to) m[i.toString()] = code; save()
+        store.update { map -> val m = map.getOrPut(id) { linkedMapOf() }; for (i in from..to) m[i.toString()] = code; true }
     }
     @Synchronized fun clearRange(id: String, from: Int, to: Int) {
-        map[id]?.let { m -> for (i in from..to) m.remove(i.toString()); if (m.isEmpty()) map.remove(id) }; save()
+        store.update { map ->
+            val m = map[id] ?: return@update false
+            for (i in from..to) m.remove(i.toString())
+            if (m.isEmpty()) map.remove(id)
+            true
+        }
     }
-    @Synchronized fun clear(id: String) { if (map.remove(id) != null) save() }
-    private fun save() = try { file.parentFile?.mkdirs(); file.writeText(gson.toJson(map)) }
-        catch (e: Exception) { System.err.println("phoneme_segment_edits save: ${e.message}") }
+    @Synchronized fun clear(id: String) { store.update { it.remove(id) != null } }
 
     /** Apply this clip's per-window overrides on top of a raw decode `word`, for anywhere the decode is
      *  displayed (grid tooltip, player ribbon) so Tier-B edits show up everywhere — not baked into

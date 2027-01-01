@@ -20,6 +20,7 @@ object IngestCli {
         println("=== INGEST from $src ===")
         val r = Ingester.ingest(src)
         println("scanned ${r.scanned} wav(s); ingested ${r.ingested} with manual comments → ${r.ingestDir}")
+        if (!r.saved) { println("labels NOT saved to manual_comments.json (see the error above); do not retrain yet"); return }
         println("manual_comments.json now holds ${r.totalComments} label(s)")
     }
 }

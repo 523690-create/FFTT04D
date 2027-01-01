@@ -1,7 +1,5 @@
 package com.example.FFTT04M.desktop
 
-import com.google.gson.GsonBuilder
-import com.google.gson.JsonParser
 import java.io.File
 
 /**
@@ -19,19 +17,14 @@ import java.io.File
 object Ingester {
     private const val SR = 44100
 
-    data class Result(val scanned: Int, val ingested: Int, val totalComments: Int, val ingestDir: File)
+    data class Result(val scanned: Int, val ingested: Int, val totalComments: Int, val ingestDir: File,
+                      /** False = the labels could not be written to manual_comments.json (reason on stderr). */
+                      val saved: Boolean)
 
     fun ingest(source: File): Result {
         val repo = Workspace.repoRoot ?: File(".")
         val ingestDir = File(repo, "device_ingest").apply { mkdirs() }
-        val mcFile = Workspace.file("manual_comments.json")
-
-        // Load existing comments (id -> raw comment) into a mutable, order-preserving map.
-        val merged = LinkedHashMap<String, String>()
-        if (mcFile.isFile) runCatching {
-            JsonParser.parseString(mcFile.readText()).asJsonObject.entrySet()
-                .forEach { merged[it.key] = it.value.asString }
-        }
+        val comments = LinkedHashMap<String, String>()   // id -> raw comment
 
         var scanned = 0; var ingested = 0
         source.walkTopDown().forEach { wav ->
@@ -42,14 +35,16 @@ object Ingester {
             val base = wav.nameWithoutExtension
             val comment = File(wav.parentFile, "$base.txt").takeIf { it.isFile }?.readText()?.trim().orEmpty()
             if (comment.isEmpty()) return@forEach                 // manual comments only
-            merged[base] = comment                                 // dedup by id (update in place)
+            comments[base] = comment                               // dedup by id (update in place)
             runCatching { wav.copyTo(File(ingestDir, "$base.wav"), overwrite = true) }
             ingested++
         }
 
-        runCatching { mcFile.writeText(GsonBuilder().setPrettyPrinting().create().toJson(merged)) }
+        // Through ManualComments, not straight to the file: the grid keeps its own copy in memory, and its next
+        // save would otherwise drop everything ingested here.
+        val saved = ManualComments.putAll(comments)
         regenerateFragments(ingestDir)
-        return Result(scanned, ingested, merged.size, ingestDir)
+        return Result(scanned, ingested, ManualComments.size, ingestDir, saved)
     }
 
     /** One jsonl line per wav now in device_ingest (id + full-clip span). Regenerated from scratch each

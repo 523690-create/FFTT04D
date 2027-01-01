@@ -437,6 +437,7 @@ class AnalyzerWindow : JFrame("Cough Analysis Desktop") {
         thread {
             showStatus("Ingesting manual-comment clips…")
             val r = Ingester.ingest(src)
+            if (!r.saved) { showStatus("Ingest: labels could NOT be saved to manual_comments.json; retrain skipped"); return@thread }
             SwingUtilities.invokeLater {
                 analysisResultsArea.append("=== INGEST → RETRAIN ===\n")
                 analysisResultsArea.append("scanned ${r.scanned} wav(s); ingested ${r.ingested} with manual comments → ${r.ingestDir.absolutePath}\n")
