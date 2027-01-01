@@ -1490,3 +1490,16 @@ Start state: all 3 repos clean and in sync (D `da0071e`, M `c32dcd6`, L `90722da
 - 4 new unit tests (`MixedClipWriteTest`); M 45/45; `assembleDebug` green (letter 'n', 169). L has no mixed-clip splitter. Not run on a phone.
 - **Remaining:** phone test (APK `FFTT04M/FFTT04M_20261231_021013.apk`; add: split one mixed clip, restore the original, split again); user choice on the letter rule / Sept codebook
   (12-27 entry); per-file delete-as-acknowledged; other items unchanged from the 2026-12-14 and 2026-12-20 lists.
+
+## 2027-01-01 resume-paused-work — D fix: desktop label files could be wiped by a crash, and ingested labels overwritten
+Start state: all 3 repos clean and in sync (D `cfb19d1`, M `99050eb`, L `90722da`); only the unusable SM-T280 tablet attached.
+- **D `11415fa` (pushed), new `LabelStore.kt`**, used for `manual_comments.json`, `decode_feedback.json`, `decode_feedback_labels.json`, `phoneme_segment_edits.json`:
+  - A crash mid-save left a cut file; it loaded as empty without a word and the next save overwrote all labels. Saves now replace the file atomically, and a damaged
+    file is copied to `<name>.damaged-<time>` first. A file that can't be read or set aside refuses the change (message on stderr only, no dialog).
+  - `Ingester` wrote `manual_comments.json` behind the grid's in-memory copy, so the next comment in the same session dropped the labels just ingested. It now goes through
+    `ManualComments`, and every change is applied on top of the file as it is now (also covers `:desktop:ingestClips` run beside an open app). If the labels can't be saved, the retrain is skipped.
+  - A running app therefore picks up outside changes to these 4 files at its next edit, not only at launch. Codebook / decode JSONs are unchanged (still read at launch).
+- Checked: first desktop unit tests (`:desktop:test`, 6/6); copies of the 4 live files round-trip with equal content (4,693 comments). Live files md5-unchanged. All 827 `device_ingest/`
+  clips still have a label, so no ingested label is missing today. Jar 'w' (386). Not clicked through in the GUI.
+- **Remaining:** unchanged: phone test (APK `FFTT04M/FFTT04M_20261231_021013.apk`); user choice on the letter rule / Sept codebook (12-27 entry); per-file delete-as-acknowledged;
+  other items from the 2026-12-14 and 2026-12-20 lists.
