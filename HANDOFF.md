@@ -1503,3 +1503,16 @@ Start state: all 3 repos clean and in sync (D `cfb19d1`, M `99050eb`, L `90722da
   clips still have a label, so no ingested label is missing today. Jar 'w' (386). Not clicked through in the GUI.
 - **Remaining:** unchanged: phone test (APK `FFTT04M/FFTT04M_20261231_021013.apk`); user choice on the letter rule / Sept codebook (12-27 entry); per-file delete-as-acknowledged;
   other items from the 2026-12-14 and 2026-12-20 lists.
+
+## 2027-01-02 resume-paused-work — M/L fix: a cough that could not be written was announced as saved; D fix: USB import could take the wrong folder
+Start state: all 3 repos clean and in sync (D `7eb584f`, M `99050eb`, L `90722da`); only the unusable SM-T280 tablet attached. Nothing was paused; found by reading failure paths.
+- **Capture (M `120945f`, L `1d2a5ff`, both pushed).** With full storage, background and Listen capture ignored the write error: a cut-off `.wav` could stay in the gallery and the alert and
+  counter still said "saved". Now the partial file is removed, the alert says "Cough NOT saved", and the count covers real files only. A manual fragment that can't be saved stays frozen on screen.
+- **USB import (D `a1eaa86`, pushed, jar 'y' 388).** The importer pulled the first folder holding any `.wav`, so an app without public-storage access had old public clips pulled instead of its offer, and L's
+  private folder was never looked in. Now the newest offer wins and its folder is pulled first. With no readable offer ("pull anyway"), the ack used to carry the import folder's running total, which a
+  waiting phone could read as "all received" and delete; now no ack is sent then.
+- Tests: D 10/10 (4 new, `UsbImporterTest`), M 47/47 and L 11/11 (2 new each, `CoughWavTest`); `fatJar` and both `assembleDebug` green (M letter 'p' 171, L 'R' 43).
+  Not run on a phone and the USB path not run against a device. No codebook or label file touched.
+- Gotcha again: L failed with "Unresolved reference" to `ViewUtils.kt` functions; `rm -rf app/build/kotlin` (stale compiler cache) fixed it.
+- **Remaining:** phone test (APK `FFTT04M/FFTT04M_20270102_021352.apk`; add: USB offer with and without "All files access"); user choice on the letter rule / Sept codebook (12-27 entry);
+  per-file delete-as-acknowledged; other items unchanged from the 2026-12-14 and 2026-12-20 lists.
