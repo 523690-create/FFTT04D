@@ -380,7 +380,7 @@ class AnalyzerWindow : JFrame("Cough Analysis Desktop") {
                 analysisResultsArea.append("destination: ${importRoot.absolutePath}\n")
                 analysisResultsArea.caretPosition = analysisResultsArea.document.length
             }
-            val res = UsbImporter.pull(device, importRoot)
+            val res = UsbImporter.pull(device, importRoot, offer?.dir)
             tp.finish()
             if (!res.ok) {
                 SwingUtilities.invokeLater {
@@ -409,16 +409,12 @@ class AnalyzerWindow : JFrame("Cough Analysis Desktop") {
             // Ack the count of THIS OFFER'S clips that landed — NOT res.wavCount (the import folder
             // accumulates across sessions, so its total over-reports what the phone just sent and made
             // the phone's "received N" wildly high).
-            val pulledBases = res.files.map { it.nameWithoutExtension }.toSet()
-            val receivedCount = when {
-                offer != null && offer.recordings.isNotEmpty() -> offer.recordings.count { it in pulledBases }
-                offer != null && offer.count > 0 -> minOf(offer.count, res.wavCount)
-                else -> res.wavCount
-            }
-            val acked = UsbImporter.sendAck(device, receivedCount)
+            val receivedCount = UsbImporter.receivedCount(offer, res.files)
+            val acked = offer != null && receivedCount != null && UsbImporter.sendAck(device, receivedCount, offer.dir)
             SwingUtilities.invokeLater {
                 analysisResultsArea.append(
                     if (acked) "acknowledged $receivedCount offered clip(s) to phone (import folder now holds ${res.wavCount} total; it may offer to delete its copies)\n"
+                    else if (receivedCount == null) "no readable offer from the phone, so nothing was acknowledged; it keeps its copies\n"
                     else "WARNING: could not write ack back to phone; it won't offer to delete its copies\n")
                 analysisResultsArea.append("\n▶ Next: 'Analyze All' → choose 'USB import folder' to run the DSP engine.\n\n")
                 analysisResultsArea.caretPosition = analysisResultsArea.document.length

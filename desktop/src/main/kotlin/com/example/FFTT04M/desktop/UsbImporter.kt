@@ -5,18 +5,18 @@ import java.io.File
 
 /**
  * Pulls cough recordings + their per-recording metadata sidecars off a USB-connected Android device
- * (legacy FFTT04L or modern FFTT04M — both share appId com.example.FFTT04M) via adb, into a local
+ * (FFTT04L or FFTT04M: separate appIds, one shared public folder) via adb, into a local
  * folder the analyzer can load. Mirrors the device-side "USB Upload" item added to the SHARE dialog.
  */
 object UsbImporter {
 
-    private const val APP_ID = "com.example.FFTT04M"
     // Where the apps keep recordings: public Documents/FFTT04M first (survives uninstall), then the
-    // app-private external dir as a fallback.
+    // app-private external dir of each app as a fallback.
     private const val PUBLIC_DIR = "/sdcard/Documents/FFTT04M"
     private val REMOTE_DIRS = listOf(
         PUBLIC_DIR,
-        "/sdcard/Android/data/$APP_ID/files",
+        "/sdcard/Android/data/com.example.FFTT04M/files",
+        "/sdcard/Android/data/com.example.FFTT04L/files",
     )
     // Cooperative-handshake manifests exchanged in the public folder.
     private const val OFFER_NAME = "fftt_usb_offer.json"
@@ -38,7 +38,25 @@ object UsbImporter {
     }
     /** An active offer the phone published via SHARE → "Offer recordings to desktop". */
     data class Offer(val deviceModel: String, val app: String, val count: Int, val createdMs: Long,
-                     val recordings: List<String> = emptyList())
+                     val recordings: List<String> = emptyList(),
+                     /** Folder on the phone the offer was published in: the offered clips and the ack belong there. */
+                     val dir: String = PUBLIC_DIR)
+
+    /** Offers are never withdrawn, so an old one can sit in another folder: the latest one counts. */
+    internal fun latestOffer(offers: List<Offer>): Offer? = offers.maxByOrNull { it.createdMs }
+
+    /** How many of the offered clips are now on the desktop, or null when that can't be known (no readable
+     *  offer, or one without names). Then no ack may be sent: the import folder accumulates across sessions,
+     *  and a phone that reads its total as "all received" deletes clips that never arrived. */
+    internal fun receivedCount(offer: Offer?, pulled: List<File>): Int? {
+        if (offer == null || offer.recordings.isEmpty()) return null
+        val bases = pulled.mapTo(HashSet()) { it.nameWithoutExtension }
+        return offer.recordings.count { it in bases }
+    }
+
+    /** Folders to try, the offered one first. Otherwise old clips in the public folder would be pulled
+     *  instead of the ones an app without public-storage access is offering. */
+    internal fun pullOrder(offeredDir: String?): List<String> = (listOfNotNull(offeredDir) + REMOTE_DIRS).distinct()
 
     // ---- adb resolution (PATH, then the standard Android SDK location) --------------------------
     @Volatile private var adbCached: String? = null
@@ -87,11 +105,11 @@ object UsbImporter {
         }.toList()
     }
 
-    /** Pull all recordings from [device] into <importRoot>/<serial>/, trying each known remote dir. */
-    fun pull(device: Device, importRoot: File): PullResult {
+    /** Pull all recordings from [device] into <importRoot>/<serial>/, trying [offeredDir] then each known remote dir. */
+    fun pull(device: Device, importRoot: File, offeredDir: String? = null): PullResult {
         val dest = File(importRoot, device.serial).apply { mkdirs() }
         var pulledFrom: String? = null
-        for (remote in REMOTE_DIRS) {
+        for (remote in pullOrder(offeredDir)) {
             // Does the remote dir exist and hold any .wav?
             val (_, ls) = run("-s", device.serial, "shell", "ls", "$remote/*.wav")
             if (ls.contains("No such file", true) || ls.contains("not found", true) || ls.isBlank()) continue
@@ -114,39 +132,37 @@ object UsbImporter {
 
     // ---- Cooperative handshake -----------------------------------------------------------------
 
-    // Remembers which remote dir the last offer was read from, so the ack lands beside it.
-    @Volatile private var lastOfferDir: String = PUBLIC_DIR
-
     /** Read the device's published offer manifest (null if none / not currently offering). */
     fun readOffer(device: Device): Offer? {
         val tmp = File.createTempFile("fftt_offer", ".json")
         try {
-            for (remote in REMOTE_DIRS) {
-                tmp.writeText("")
-                val (code, _) = run("-s", device.serial, "pull", "$remote/$OFFER_NAME", tmp.absolutePath)
-                if (code != 0 || !tmp.isFile || tmp.length() == 0L) continue
-                val o = JsonParser.parseString(tmp.readText()).asJsonObject
-                if (o.get("status")?.asString != "offering") continue
-                lastOfferDir = remote
-                val recs = o.getAsJsonArray("recordings")?.mapNotNull { it.asString } ?: emptyList()
-                return Offer(
-                    deviceModel = o.get("device_model")?.asString ?: device.model,
-                    app = o.get("app")?.asString ?: "FFTT04",
-                    count = o.get("count")?.asInt ?: 0,
-                    createdMs = o.get("created_ms")?.asLong ?: 0L,
-                    recordings = recs,
-                )
-            }
-            return null
-        } catch (e: Exception) {
-            return null
+            return latestOffer(REMOTE_DIRS.mapNotNull { readOfferIn(device, it, tmp) })
         } finally {
             tmp.delete()
         }
     }
 
-    /** Acknowledge receipt back to the phone (beside the offer it published) so its dialog confirms. */
-    fun sendAck(device: Device, receivedCount: Int): Boolean {
+    private fun readOfferIn(device: Device, remote: String, tmp: File): Offer? {
+        try {
+            tmp.writeText("")
+            val (code, _) = run("-s", device.serial, "pull", "$remote/$OFFER_NAME", tmp.absolutePath)
+            if (code != 0 || !tmp.isFile || tmp.length() == 0L) return null
+            val o = JsonParser.parseString(tmp.readText()).asJsonObject
+            if (o.get("status")?.asString != "offering") return null
+            val recs = o.getAsJsonArray("recordings")?.mapNotNull { it.asString } ?: emptyList()
+            return Offer(
+                deviceModel = o.get("device_model")?.asString ?: device.model,
+                app = o.get("app")?.asString ?: "FFTT04",
+                count = o.get("count")?.asInt ?: 0,
+                createdMs = o.get("created_ms")?.asLong ?: 0L,
+                recordings = recs,
+                dir = remote,
+            )
+        } catch (e: Exception) { return null }
+    }
+
+    /** Acknowledge receipt back to the phone ([remoteDir] = beside the offer it published) so its dialog confirms. */
+    fun sendAck(device: Device, receivedCount: Int, remoteDir: String): Boolean {
         val tmp = File.createTempFile("fftt_ack", ".json")
         return try {
             tmp.writeText(
@@ -154,7 +170,7 @@ object UsbImporter {
                 "\"received_count\":$receivedCount," +
                 "\"received_ms\":${System.currentTimeMillis()},\"by\":\"FFTT04D desktop\"}"
             )
-            val (code, _) = run("-s", device.serial, "push", tmp.absolutePath, "$lastOfferDir/$ACK_NAME")
+            val (code, _) = run("-s", device.serial, "push", tmp.absolutePath, "$remoteDir/$ACK_NAME")
             code == 0
         } catch (e: Exception) {
             false
